@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RETRO PRIME SCANNER 🔍</title>
+  
+  <!-- Load pixel font -->
+  <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="crt">
+
+  <div class="container">
+    <h1>🔍 RETRO PRIME SCANNER 🔍</h1>
+
+    <div class="input-group">
+      <input id="numberInput" type="number" min="0" placeholder="ENTER NUMBER..." />
+      <button onclick="runTests()">INVESTIGATE</button>
+      <button onclick="clearResults()">CLEAR</button>
+    </div>
+
+    <!-- Example buttons -->
+    <div class="examples">
+      <button onclick="setExample(17)">Try 17</button>
+      <button onclick="setExample(91)">Try 91</button>
+      <button onclick="setExample(561)">Try 561</button>
+      <button onclick="setExample(1729)">Try 1729</button>
+      <button onclick="setExample(1105)">Try 1105</button>
+    </div>
+
+    <div id="results"></div>
+
+    <div id="history"></div>
+
+    <button id="themeToggle" onclick="toggleTheme()">🌙 DARK / LIGHT</button>
+
+    <footer>
+      PURE FERMATS LIL THEOREM × WILSON × CARMICHAEL SCANNER — 1985 VIBES
+    </footer>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+
+</body>
+</html>

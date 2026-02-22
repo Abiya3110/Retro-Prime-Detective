@@ -1,0 +1,279 @@
+/* style.css – Retro Prime Scanner (Pastel + Dark Mode) */
+
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+:root {
+  --bg: #f0f4ff;          /* very light lavender-blue */
+  --fg: #2a2a4a;          /* deep soft navy text */
+  --accent: #ff88dd;      /* pastel hot pink */
+  --highlight: #ffff88;   /* soft lemon yellow */
+  --muted: #88aaff;       /* pastel sky blue */
+  --error: #ff6666;       /* soft coral red */
+  --panel: #e8ecff;       /* very light blue-purple panel */
+  --probable: #ffaa66;    /* bright pastel orange – visible on light bg */
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'VT323', monospace;
+  font-size: 24px;
+  image-rendering: pixelated;
+  line-height: 1.4;
+  padding: 2rem 1rem;
+  min-height: 100vh;
+  background-image: 
+    linear-gradient(rgba(136,170,255,0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(136,170,255,0.08) 1px, transparent 1px);
+  background-size: 5px 5px;
+}
+
+.crt::after {
+  content: " ";
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(255,255,255,0.08) 50%,
+    transparent 100%
+  );
+  background-size: 100% 4px;
+  z-index: 9999;
+  opacity: 0.4;
+}
+
+/* Dark mode override */
+body.dark {
+  --bg: #1e1e2f;
+  --fg: #e0f0ff;
+  --panel: #2a2a44;
+  background-image: linear-gradient(rgba(0,0,0,0.12) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(0,0,0,0.12) 1px, transparent 1px);
+}
+
+body.dark .section,
+body.dark #results,
+body.dark .history-section,
+body.dark .flavor {
+  background: rgba(42,42,68,0.7);
+  border-color: var(--muted);
+  color: var(--fg);
+}
+
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 10;
+}
+
+h1 {
+  text-align: center;
+  color: var(--accent);
+  text-shadow: 
+    0 0 0 #fff,
+    4px 4px 0 #fff,
+    -2px -2px 0 #fff;
+  font-size: 3.2rem;
+  margin-bottom: 1.5rem;
+  letter-spacing: 4px;
+}
+
+.input-group {
+  display: flex;
+  gap: 8px;
+  margin: 2rem 0;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+input[type="number"] {
+  flex: 1;
+  min-width: 240px;
+  padding: 12px 16px;
+  font-size: 28px;
+  font-family: 'VT323', monospace;
+  background: #ffffff;
+  color: #2a2a4a;
+  border: 4px solid var(--muted);
+  border-image: linear-gradient(to right, #88aaff, #ff88dd) 1;
+  image-rendering: pixelated;
+}
+
+button {
+  padding: 12px 32px;
+  font-size: 28px;
+  font-family: 'VT323', monospace;
+  background: var(--accent);
+  color: #ffffff;
+  border: 4px solid #000;
+  box-shadow: 0 0 0 4px var(--highlight);
+  cursor: pointer;
+  transition: all 0.1s;
+}
+
+button:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 4px var(--highlight);
+}
+
+#results {
+  background: var(--panel);
+  border: 6px double var(--muted);
+  padding: 1.5rem;
+  margin-top: 2rem;
+  box-shadow: 
+    inset 0 0 32px rgba(255,136,221,0.15),
+    0 0 0 6px #fff;
+  min-height: 200px;
+}
+
+.section {
+  margin: 1.2rem 0;
+  padding: 0.8rem;
+  border: 3px solid var(--muted);
+  background: rgba(255,255,255,0.6);
+}
+
+.label {
+  color: var(--accent);
+  margin-right: 8px;
+}
+
+.prime    { color: #44cc88; text-shadow: 0 0 8px #44cc88; }
+.probable { 
+  color: var(--probable); 
+  text-shadow: 0 0 12px var(--probable); 
+}
+.composite{ color: var(--error); text-shadow: 0 0 8px var(--error); }
+.yes      { color: #ff88dd; font-size: 1.3em; }
+.no       { color: #88aaff; }
+
+.note {
+  color: var(--muted);
+  font-size: 0.9em;
+  margin-top: 0.5rem;
+  display: block;
+}
+
+/* Spinner */
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 6px solid var(--muted);
+  border-top: 6px solid var(--accent);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 10px auto;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Flavor text */
+.flavor {
+  margin-top: 1rem;
+  padding: 8px;
+  background: rgba(255,136,221,0.15);
+  border: 2px dashed var(--accent);
+  text-align: center;
+  font-size: 1.1em;
+  color: #6199ff;
+}
+
+/* History */
+.history-section {
+  margin-top: 2rem;
+  padding: 1rem;
+  background: rgba(255,255,255,0.4);
+  border: 2px dashed var(--muted);
+}
+
+.history-section h3 {
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+.history-btn {
+  display: block;
+  width: 100%;
+  margin: 6px 0;
+  padding: 8px;
+  background: var(--muted);
+  color: white;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-size: 20px;
+}
+
+.history-btn:hover {
+  background: var(--accent);
+}
+
+/* Theme toggle button */
+#themeToggle {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 10px 16px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-size: 20px;
+  z-index: 100;
+  box-shadow: 0 0 0 3px var(--highlight);
+}
+
+#themeToggle:hover {
+  background: var(--highlight);
+  color: #000;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  margin-top: 3rem;
+  color: var(--muted);
+  font-size: 0.9em;
+}
+
+/* Examples buttons */
+.examples {
+  text-align: center;
+  margin: 1rem 0;
+}
+
+.examples button {
+  margin: 6px;
+  padding: 8px 16px;
+  font-size: 20px;
+  background: var(--muted);
+  color: white;
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+  box-shadow: 0 0 0 3px var(--highlight);
+  transition: all 0.1s;
+}
+
+.examples button:hover {
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--highlight);
+}
+
+.examples button:active {
+  transform: translate(2px, 2px);
+}
